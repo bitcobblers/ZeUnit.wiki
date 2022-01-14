@@ -8,7 +8,7 @@ Much of the design approach of ZeUnit tries to bring in lessons learned from fun
 
 Supported test return types
 * ZeResult - single instance of one or more assertions.
-* IEnumerable\<ZeResult\> -  return 0 or more *ZeResult**s
+* IEnumerable\<ZeResult\> -  return 0 or more **ZeResult**s
 * Task\<ZeResult\> - enabling a single **ZeResult** to be returned from a function with *async*
 * IObservable\<ZeResult\> - any number of results at some point in time.
 
