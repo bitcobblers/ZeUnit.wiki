@@ -3,10 +3,10 @@ At the heart of ZeUnit sits a simple principle, functional programing is cleaner
 
 - Returning a result: Labeling the test function with resulting type as defined in the table bellow allows you to manage expressly define the timeline of your test(s).  
 
-|             | One              |  Many                   | 
-| ----------- | ---------------- | ----------------------- |
-| Now         | `ZeResult`       | `IEnumerable<ZeResult>` |
-| Later       | `Task<ZeResult>` | `IObservable<ZeResult>` |
+|  Test Results   | **One**          |  **Many**               |
+| --------------- | ---------------- | ----------------------- |
+| **Now**         | `ZeResult`       | `IEnumerable<ZeResult>` |
+| **Later**       | `Task<ZeResult>` | `IObservable<ZeResult>` |
 
 - Custom test activation.
 - Test middleware
