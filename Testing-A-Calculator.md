@@ -12,7 +12,7 @@ The calculator code being tested here can be found here: [/ZeUnit.Demo/DemoCalcu
 We are hardy SOLID programmers, and as a result we can focus on a single responsibility at a time.  Lets take a closer look at what means to add different number of arguments on the calculator.  The test bellow are written in a format that should feel familiar to developers already doing testing in dotnet.  What is noticeable different here from the existing frameworks is that tests return a results, which is analogous to call against the Assert class in traditional unit testing frameworks.  The only syntax sugar you see here is the use of the public static property `Ze.Is` which is short hand for creating a new `ZeResult` object.
 
 ```csharp
-    public ZeResult PassingNullValueWillResultInZero()
+        public ZeResult PassingNullValueWillResultInZero()
         {
             var addition = new AddOperation();
             return Ze.Is.Equal(0, addition.Apply(0, null).Value);
