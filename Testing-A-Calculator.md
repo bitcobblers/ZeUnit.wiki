@@ -1,11 +1,11 @@
-The test in the previous section, was a coal mine canary to make sure that the testing framework is configured correctly and that the defined test execute.  But lets look at what testing the extensible calculator could look like. 
+The `ThisIsATest` test in the previous [section](https://github.com/bitcobblers/ZeUnit/wiki/Quick-Start-Guide), was a simple coal mine canary to make sure the testing framework discovering and execute tests.  In this section, we take a look at what tools are available for "real world" testing as we tackle testing our extensible calculator class. 
 
 ### Lesson Plan:
-- some basic tests against the addition operation.
+- some basic tests against the addition operation to show familiarity to the test.
 - show the benefits of using method activation to reduce the amount of repeating test code
-- scale our test for testing low level integration.
+- scale our test to integration level by introducing by leveraging custom class activation.
 
-The calculator code being tested here can be found [here](https://github.com/bitcobblers/ZeUnit/tree/master/ZeUnit.Demo/DemoCalculator). 
+The calculator code being tested here can be found here: [/ZeUnit.Demo/DemoCalculator](https://github.com/bitcobblers/ZeUnit/tree/master/ZeUnit.Demo/DemoCalculator). 
 
 ## Testing Addition
 Since we are focused on good practices, our calculator tests is implementing an open closed principle.  To extend the behavior of the calculator we need to implement an instance of the addition operator.  This class is simple and takes a collection of `double` and expects to sum the values.
