@@ -16,15 +16,15 @@ public class SampleZeUnitClass
     {            
         var result = 2 + 2;
         return Ze.Is
-            .IsType<int>(result)
-            .IsEqual(4, result);
+            .Type<int>(result)
+            .Equal(4, result);
     }
 
     public async Task<ZeResult> SimpleAsyncTestMethodThatFails()
     {
         var result = 2 + 2;
         return Ze.Is            
-            .IsEqual(5, result);
+            .Equal(5, result);
     }
 }
 ```
