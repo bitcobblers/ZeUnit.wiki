@@ -10,11 +10,21 @@ You can now create your class, making sure that the test method has a return typ
 
 
 ```csharp
-public class MyFirstTest
+public class SampleZeUnitClass
 {
-    public ZeResult ThisIsATest()
+    public ZeResult SimpleTestMethodThatPasses() 
+    {            
+        var result = 2 + 2;
+        return Ze.Is
+            .IsType<int>(result)
+            .IsEqual(4, result);
+    }
+
+    public ZeResult SimpleTestMethodThatFails()
     {
-        return Ze.Is.True(true);
+        var result = 2 + 2;
+        return Ze.Is            
+            .IsEqual(5, result);
     }
 }
 ```
