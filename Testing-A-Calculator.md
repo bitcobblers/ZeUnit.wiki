@@ -13,35 +13,32 @@ Since we are focused on good practices, our calculator tests is implementing an 
 The simple way to test this would writing a collection of test like this:
 
 ```csharp
-    public class TestingAddition
-    {
-        public ZeResult PassingNullValueWillResultInZero()
+    public ZeResult PassingNullValueWillResultInZero()
         {
             var addition = new AddOperation();
-            return Ze.Is.Equal(0, addition.Apply(null));
+            return Ze.Is.Equal(0, addition.Apply(0, null).Value);
         }
 
         public ZeResult PassingSingleValueResultWithTheValue()
         {
             var addition = new AddOperation();
-            return Ze.Is.Equal(1d, addition.Apply(new[] { 1d }));
+            return Ze.Is.Equal(1d, addition.Apply(0, new[] { 1d }).Value);
         }
 
         public ZeResult PassingTwoValuesResultWithTheSum()
         {
             var addition = new AddOperation();
-            return Ze.Is.Equal(3d, addition.Apply(new[] { 1d, 2d }));
+            return Ze.Is.Equal(3d, addition.Apply(0, new[] { 1d, 2d }).Value);
         }
 
         public ZeResult PassingManyValuesResultWithTheSum()
         {
             var addition = new AddOperation();
-            return Ze.Is.Equal(10d, addition.Apply(new[] { 1d, 2d, 3d, 4d }));
+            return Ze.Is.Equal(10d, addition.Apply(0, new[] { 1d, 2d, 3d, 4d }).Value);
         }
-    }
 ```
 
-We can rewrite the same class by hijacting the method activation to pass methord arguments during testing.
+We can rewrite the same class by hijacking the method activation to pass method arguments during testing.
 
 ```csharp
     public class TestingAdditionInlineData
@@ -53,7 +50,7 @@ We can rewrite the same class by hijacting the method activation to pass methord
         public ZeResult AdditionHarness(double[] values, double expected)
         {
             var addition = new AddOperation();
-            return Ze.Is.Equal(expected, addition.Apply(values));
+            return Ze.Is.Equal(expected, addition.Apply(0,values).Value);
         }
     }
 ```
