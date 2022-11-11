@@ -20,7 +20,7 @@ public class SampleZeUnitClass
             .IsEqual(4, result);
     }
 
-    public ZeResult SimpleTestMethodThatFails()
+    public async Task<ZeResult> SimpleTestMethodThatFails()
     {
         var result = 2 + 2;
         return Ze.Is            
