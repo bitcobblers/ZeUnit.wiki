@@ -25,10 +25,12 @@ At the heart of ZeUnit sits a simple principle, functional programing is cleaner
 
 ### ZeUnit Modules
 * [Lamar Dependency Injection](https://github.com/SergeiGolos/ZeUnit/wiki/Testing-A-Calculator)
+
 * [Behavior Testing](https://github.com/SergeiGolos/ZeUnit/wiki/Testing-A-Calculator)
 
 ### ZeUnit Customization 
 * [Don't Just Use, Make it Your Own](https://github.com/SergeiGolos/ZeUnit/wiki/Don't-Just-Use,-Make-it-Your-Own)
+
 * [Custom Method Composition](https://github.com/SergeiGolos/ZeUnit/wiki/Custom-Method-Composition)
 * [Custom Class Composition](https://github.com/SergeiGolos/ZeUnit/wiki/Custom-Class-Composition)
 * [Custom Report Writers](https://github.com/SergeiGolos/ZeUnit/wiki/Custom-Report-Writers)
