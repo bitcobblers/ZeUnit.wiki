@@ -85,11 +85,3 @@ Lets take a look at what that looks like with ZeUnit.
 
     }
 ```
-
-
-More over, with a calculator with a flexible list of operations, you might have multiple configurations or modules that process different operations, and how those systems stand up is also a good thing to tests.
-
-But really you might want to see the system working as it would be in your running application.
-
-
-
