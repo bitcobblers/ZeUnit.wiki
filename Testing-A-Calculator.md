@@ -1,4 +1,9 @@
-The test in the previous section, was a coal mine canary to make sure that the testing framework is configured correctly and that the defined test execute.  But lets look at what testing the extensible calculator could look like.
+The test in the previous section, was a coal mine canary to make sure that the testing framework is configured correctly and that the defined test execute.  But lets look at what testing the extensible calculator could look like. 
+
+### Lesson Plan:
+- some basic tests against the addition operation.
+- show the benefits of using method activation to reduce the amount of repeating test code
+- scale our test for testing low level integration.
 
 The calculator code being tested here can be found [here](https://github.com/bitcobblers/ZeUnit/tree/master/ZeUnit.Demo/DemoCalculator). 
 
