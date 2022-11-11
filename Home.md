@@ -24,9 +24,9 @@ At the heart of ZeUnit sits a simple principle, functional programing is cleaner
 * [Existing Report Writers](https://github.com/SergeiGolos/ZeUnit/wiki/Existing-Report-Writers)
 
 ### ZeUnit Modules
-* [Lamar Dependency Injection](https://github.com/SergeiGolos/ZeUnit/wiki/Testing-A-Calculator)
+* [Lamar Dependency Injection](https://github.com/SergeiGolos/ZeUnit/wiki/Lamar-Dependency-Injection)
 
-* [Behavior Testing](https://github.com/SergeiGolos/ZeUnit/wiki/Testing-A-Calculator)
+* [Behavior Testing](https://github.com/SergeiGolos/ZeUnit/wiki/Behavior Testing)
 
 ### ZeUnit Customization 
 * [Don't Just Use, Make it Your Own](https://github.com/SergeiGolos/ZeUnit/wiki/Don't-Just-Use,-Make-it-Your-Own)
