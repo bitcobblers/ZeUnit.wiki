@@ -1,4 +1,4 @@
-The `ThisIsATest` test in the previous [section](https://github.com/bitcobblers/ZeUnit/wiki/Quick-Start-Guide), was the coal mine canary to make sure the testing framework is discovering and executing tests.  In this section, we are take a look at how ZeUnit makes "real world" testing easier as we tackle testing our extensible calculator class. 
+The `SampleZeUnitClass` test in the previous [section](https://github.com/bitcobblers/ZeUnit/wiki/Quick-Start-Guide), was the coal mine canary to make sure the testing framework is discovering and executing tests.  In this section, we are take a look at how ZeUnit makes "real world" testing easier as we tackle testing our extensible calculator class. 
 
 ### Lesson Plan:
 - look over some basic unit tests against the addition operation.
