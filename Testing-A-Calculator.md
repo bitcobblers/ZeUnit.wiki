@@ -3,13 +3,13 @@ The `SampleZeUnitClass` test in the previous [section](https://github.com/bitcob
 ### Lesson Plan:
 - look over some basic unit tests against the addition operation.
 - show case the benefits of using method activation to reduce the amount of repeating test code.
-- scale our test to integration level by introducing by leveraging custom class activation.
+- scale our test to integration level by leveraging custom class activation.
 
 
 The calculator code being tested here can be found here: [/ZeUnit.Demo/DemoCalculator](https://github.com/bitcobblers/ZeUnit/tree/master/ZeUnit.Demo/DemoCalculator). 
 
 ## Different, but Kind of the Same
-We are hardy SOLID programmers, and as a result we can focus on a single responsibility at a time.  Lets take a closer look at what means to add different number of arguments on the calculator.  The test bellow are written in a format that should feel familiar to developers already doing testing in dotnet.  What is noticeable different here from the existing frameworks is that tests return a results, which is analogous to call against the Assert class in traditional unit testing frameworks.  The only syntax sugar you see here is the use of the public static property `Ze.Is` which is short hand for creating a new `ZeResult` object.
+We are hardy SOLID programmers, and as a result we can focus on a single responsibility at a time.  Lets take a closer look at what it means to add different number of arguments on the calculator.  The tests bellow are written in a format that should feel familiar to developers already doing testing in dotnet.  What is noticeably different here from the existing frameworks is that tests return a results, which is analogous to a call against the Assert class in traditional unit testing frameworks.  The only syntax sugar you see here is the use of the public static property `Ze.Is` which is short hand for creating a new `ZeResult` object.
 
 ```csharp
         public ZeResult PassingNullValueWillResultInZero()
@@ -38,7 +38,7 @@ We are hardy SOLID programmers, and as a result we can focus on a single respons
 ```
 
 ## Getting Some Reusability
-The code above is verbose, and "I pity the fool" who has to deal with all the code changes when the `Apply` method signature changes or a large number of additional similar test need to be created. And really the only difference between the individual tests above is the data inputs and expectations.  So lets what we get when we sprinkle some ZeUnit magic on the code above.
+The code above is verbose, and "I pity the fool" who has to deal with all the code changes when the `Apply` method signature changes or a large number of additional similar tests need to be created. And really the only difference between the individual tests above is the data inputs and expectations.  So let's what we get when we sprinkle some ZeUnit magic on the code above.
 
 ```csharp
     public class TestingAdditionInlineData
@@ -59,7 +59,7 @@ The instances of the `InlineData` attributes each represent a single entry/test 
 `InlineData` method attribute is inspired by the `Theory` attribute from XUnit. However, in the ZeUnit universe, test method attributes of type `ZeComposerAttribute` represent an entire class of method composers that super charge the developers ability to consume test data.  ZeUnit comes stocked with some common method activators like the `InlineData` attribute.  See [Existing Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Existing-Method-Composition) & [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition).
 
 ## Putting it all Together
-Assuming all the `ICalculatorOperation` are well tested, can we be sure that everything works?  Well not really, because while we have tested all the operation, we haven't really created any tests against the calculator itself.   Sure, unit test the mechanics of the apply function on the calculator class is a must, but those shouldn't depend on any specific instances of `ICalculatorOperation`.  There is also the bootstrapping of the calculator at load time.  We have the ability to register any number of `ICalculatorOperation` with an instance of the calculator.  Testing defaults or custom modules for example would also add value and bring up the developer confidence level.
+Assuming all the `ICalculatorOperation` are well tested, can we be sure that everything works?  Well not really, because while we have tested all the operations, we haven't really created any tests against the calculator itself.   Sure, unit testing the mechanics of the apply function on the calculator class is a must, but those shouldn't depend on any specific instances of `ICalculatorOperation`.  There is also the bootstrapping of the calculator at load time.  We have the ability to register any number of `ICalculatorOperation` with an instance of the calculator.  Testing defaults or custom modules for example would also add value and bring up the developer confidence level.
 
 Lets take a look at what that looks like with ZeUnit.
 
