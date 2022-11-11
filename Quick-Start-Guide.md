@@ -1,4 +1,4 @@
-Create the unit test project and include the following NuGet packages:
+Like any unit testing framework, the testing project will need to include the ZeUnit NuGet packages as well as the ZeUnit.TestAdapter and Microsft.NET.Test.Sdk to enable running the tests inside visual studio.  Open up the NuGet package manager console and run the following commands in the context of your test project.
 
 ```
 Install-Package ZeUnit
@@ -6,8 +6,7 @@ Install-Package ZeUnit.TestAdapter
 Install-Package Microsoft.NET.Test.Sdk
 ```
 
-You can now create your class, making sure that the test method has a return type of ZeResult. 
-
+Paste the `SimpleZeUnitClass` to replace implemntation in `Class1.cs` file that is automatically created for you by visual studio.
 
 ```csharp
 public class SampleZeUnitClass
@@ -28,4 +27,17 @@ public class SampleZeUnitClass
     }
 }
 ```
-Running all tests in the solution should now display your unit test in the Test Explorer.
+
+Open up the Test Explorer window in Visual studio, and kick off the tests.  It will display a passing and failing result for the two test we created above.
+
+## In Summary
+
+Developers familiar with existing testing frameworks like XUnit and NUnit will notices some key differences.
+ - The familiar `Assert` has been replaced by `Ze.Is`, which is just short hand for writing `new ZeResult()`.  
+ - Test methods return `ZeResult` in the case of single synchronous test result and `Task<ZeResult>` when the single result is asynchronous.  Additional, ZeUnit can support many synchronous results by returning an `IEnumerable<ZeResult>` from a test or many asynchronous results by returning an `IObservable<ZeResult>`  
+
+ZeUnit brows a lot from functional programing, and requires that functions return results. In our case the `ZeResult` object which can have 0 or more assertions like `Equal` or `Type` in the code example above.  
+
+***
+
+Next Section: [Testing A Calculator](https://github.com/bitcobblers/ZeUnit/wiki/Testing-A-Calculator)
