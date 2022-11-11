@@ -1,3 +1,10 @@
+ZeUnit is an all purpose testing framework designed to scale from the small scale of unit tests to integration and behavior tests that stand up the whole system.  In this section we will look at the steps needed to start working with ZeUnit.
+
+## Lesson Plan
+- Include the necessary NuGet packages for ZeUnit to run in a test project
+- Get some tests to execute in visual studio
+- Identify the key difference between ZeUnit and other testing frameworks.
+
 Like any unit testing framework, the testing project will need to include the ZeUnit NuGet packages as well as the ZeUnit.TestAdapter and Microsft.NET.Test.Sdk to enable running the tests inside visual studio.  Open up the NuGet package manager console and run the following commands in the context of your test project.
 
 ```
