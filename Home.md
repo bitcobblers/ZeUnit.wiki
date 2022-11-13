@@ -10,7 +10,8 @@ Taking this "pure" function approach to testing allows some interesting windfall
 - Test middleware
 
 ### ZeUnit Basics
-* [Quick Start Guide](https://github.com/SergeiGolos/ZeUnit/wiki/Quick-Start-Guide)
+* [Quick Start Guide](https://github.com/SergeiGolos/ZeUnit/wiki/Quick-Start-Guide):
+
 * [Testing a Calculator](https://github.com/SergeiGolos/ZeUnit/wiki/Testing-A-Calculator)
 * [Existing Method Composition](https://github.com/SergeiGolos/ZeUnit/wiki/Existing-Method-Composition)
 * [Existing Class Composition](https://github.com/SergeiGolos/ZeUnit/wiki/Existing-Class-Composition)
