@@ -1,4 +1,5 @@
-## Why ZeUnit
+## From Zero to ZeHero!!!
+
 At the heart of ZeUnit sits a simple principle, functional programing is cleaner.  
 - Tests should be functions.
 - Functions should have all the necessary dependencies.
@@ -9,8 +10,6 @@ Taking this "pure" function approach to testing allows some interesting windfall
 - Custom test activation
 - Different class life-cycles
 - Test middleware
-
-## From Zero to ZeHero!!!
 
 ### ZeUnit Basics
 * [Quick Start Guide](https://github.com/SergeiGolos/ZeUnit/wiki/Quick-Start-Guide)
