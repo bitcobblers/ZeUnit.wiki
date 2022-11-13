@@ -89,7 +89,7 @@ The examples so far still fail to meet the needs of integrations testing at scal
     }
 ```
 
-This is especially useful for larger teams where people more familiar with business scenarios may be recruited to author tests.  Creating an method activator that works in a format the business people are comfortable with will hopefully encurage better test contribution and in term help better address the business needs.  The method composition system is open to be extension by writing additional method composers.  More information about building custom method composers can be found in here: [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition)
+This is especially useful for larger teams where people more familiar with business scenarios may be recruited to author tests.  Creating an method activator that works in a format the business people are comfortable with will hopefully encourage better test contribution and in term help better address the business needs.  The method composition system is open to be extension by writing additional method composers.  More information about building custom method composers can be found in here: [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition)
 
 ***
 Next Section [Existing Class Composition](https://github.com/bitcobblers/ZeUnit/wiki/Existing-Class-Composition)
