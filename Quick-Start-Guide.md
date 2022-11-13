@@ -41,9 +41,15 @@ Open up the Test Explorer window in Visual studio, and kick off the tests.  It w
 
 Developers familiar with existing testing frameworks like XUnit and NUnit will notices some key differences.
  - The familiar `Assert` has been replaced by `Ze.Is`, which is just short hand for writing `new ZeResult()`.  
- - Test methods return `ZeResult` in the case of single synchronous test result and `Task<ZeResult>` when the single result is asynchronous.  Additional, ZeUnit can support many synchronous results by returning an `IEnumerable<ZeResult>` from a test or many asynchronous results by returning an `IObservable<ZeResult>`  
+ - Test methods return `ZeResult` in the case of single synchronous test result and `Task<ZeResult>` when the single result is asynchronous. 
 
-ZeUnit brows a lot from functional programing, and requires that functions return results. In our case the `ZeResult` object which can have 0 or more assertions like `Equal` or `Type` in the code example above.  
+ZeUnit brows a lot from functional programing, and requires that functions return results. In our case the `ZeResult` object which can have 0 or more assertions like `Equal` or `Type` in the code example above.   Labeling the test function with resulting type as defined in the table bellow allows you to expressly define the execution timeline of your test(s) and how the `ZeResult` object(s) is/are being returned.
+
+|  Test Results   | **One**          |  **Many**               |
+| --------------- | ---------------- | ----------------------- |
+| **Now**         | `ZeResult`       | `IEnumerable<ZeResult>` |
+| **Later**       | `Task<ZeResult>` | `IObservable<ZeResult>` |
+
 
 ***
 
