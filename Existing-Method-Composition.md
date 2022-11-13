@@ -63,7 +63,7 @@ public class DeserializeTests
 
 ## Taking it Full Scale
 
-The examples so far still fail to meet the needs of integrations testing at scale because the files that were being used were always bound to the assembled code.  Only developers could make changes there.  The final file based method composer deals with reading whole directories instead of reading a single file.  The result is that a single `DirectoryLoader` attribute on any test method could result in 0 or more tests.
+The examples so far still fail to meet the needs of integrations testing at scale because the files that were being used were always bound to the assembled code.  Only developers could make changes there.  The final file based method composer deals with reading whole directories instead of reading a single file.  The result is that a single `DirectoryLoader` attribute on any test method could result in 0 or more tests.  
 
 ```csharp
    public class DirectoryInjectionTests
@@ -89,8 +89,7 @@ The examples so far still fail to meet the needs of integrations testing at scal
     }
 ```
 
-Finally, It is important to mention that while these specific bindings are part of the ZeUnit core, they system is open to be extended with additional method composers.  More information about building custom method composers can be found in here: [https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition]
-
+This is especially useful for larger teams where people more familiar with business scenarios may be recruited to author tests.  Creating an method activator that works in a format the business people are comfortable with will hopefully encurage better test contribution and in term help better address the business needs.  The method composition system is open to be extension by writing additional method composers.  More information about building custom method composers can be found in here: [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition)
 
 ***
 Next Section [Existing Class Composition](https://github.com/bitcobblers/ZeUnit/wiki/Existing-Class-Composition)
