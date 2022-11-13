@@ -1,4 +1,16 @@
-Mix in any amount of composition, in this next example the class doesn't need any dependancies but the test methodon a argument depedency and require composition.  The *LoadFile* attribute tells the composer what file to load, and the arguments on the method define the type the system should try to load the file into.
+Method composition is your path to injecting test data into your test methods.  In the previous example, we saw `InlineData` attributes being used to push data into a single test method.  While this is useful in many unit tests scenarios, scaling this to integration testing becomes tedious especially with the dotnet limitations on primitive types as arguments for Attributes.  To bridge the gap into integration testing ZeUnit comes equiped with tools to help you work with test data.  
+
+This is a common trend of integration frameworks, the idea of a detached data state that doesn't require the test code to be modified for additional test cases to run. 
+- Fittness: it a wiki files and commonly xml/json data files the wikis point to
+- SpecFlow: it is cucumber and again pointing to a file
+- ZeUnit takes a more holistic approach and allows method composer to consume files directly for test execution.  
+
+## Binding To Files
+
+In the example bellow, we can see the same test.txt file being loading different with each test method.  The key difference is the argument type allowing to pull in the file as low level or high level as is necessary:
+* Stream
+* byte[]
+* string
 
 ```csharp
 public class FileInjectionTests
@@ -26,12 +38,10 @@ public class FileInjectionTests
     }
 }
 ```
-In the example above, we can see the same test.txt file binding to different method paramters:
-* Stream
-* byte[]
-* string
 
-But we can take that one step forward and create file loaders that also deserialize the file into an read dotnet object as seen in the example bellow.
+## Developer Integration Testing
+
+While loading raw files is some time useful, chances are the test data being loaded represent some serializable type, so additionally json and xml files can be targeted to any POCO class and the binding will attempt to serialize the type.  Serializable types are especially useful when dealing with common starting scenarios that can be reused across a wide range of tests.  
 
 ```csharp
 public class DeserializeTests
@@ -50,3 +60,37 @@ public class DeserializeTests
 }
 
 ```
+
+## Taking it Full Scale
+
+The examples so far still fail to meet the needs of integrations testing at scale because the files that were being used were always bound to the assembled code.  Only developers could make changes there.  The final file based method composer deals with reading whole directories instead of reading a single file.  The result is that a single `DirectoryLoader` attribute on any test method could result in 0 or more tests.
+
+```csharp
+   public class DirectoryInjectionTests
+    {
+        [LoadDirectory("FileTests/test/")]
+        public ZeResult LoadedFromDirectory(string value)
+        {
+            return Ze.Is.NotEmpty(value);
+        }
+
+        [LoadDirectory("FileTests/test/", "sample.txt")]
+        public ZeResult LoadedFromDirectoryWithExtension(string value)
+        {
+            return Ze.Is.NotEmpty(value);
+        }
+
+        [LoadDirectory("FileTests/test/", "test.txt", "result.txt")]
+        public ZeResult LoadedFromDirectoryWithMultipleExtension(string value, string result)
+        {
+            return Ze.Is.Equal(result, value);
+        }
+
+    }
+```
+
+Finally, It is important to mention that while these specific bindings are part of the ZeUnit core, they system is open to be extended with additional method composers.  More information about building custom method composers can be found in here: [https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition]
+
+
+***
+Next Section [Existing Class Composition](https://github.com/bitcobblers/ZeUnit/wiki/Existing-Class-Composition)
