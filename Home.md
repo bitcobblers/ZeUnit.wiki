@@ -1,14 +1,13 @@
 ## Why ZeUnit
-At the heart of ZeUnit sits a simple principle, functional programing is cleaner.  Your function should have all the necessary dependencies and it should return a consistent results.  Taking this "pure" function approach to testing allows some interesting windfall effects that can super charge your testing experience.
+At the heart of ZeUnit sits a simple principle, functional programing is cleaner.  
+- Tests should be functions.
+- Functions should have all the necessary dependencies.
+- Functions should return a consistent results
 
-- Returning a result: Labeling the test function with resulting type as defined in the table bellow allows you to manage expressly define the timeline of your test(s).  
+Taking this "pure" function approach to testing allows some interesting windfall effects that can super charge your testing experience.
 
-|  Test Results   | **One**          |  **Many**               |
-| --------------- | ---------------- | ----------------------- |
-| **Now**         | `ZeResult`       | `IEnumerable<ZeResult>` |
-| **Later**       | `Task<ZeResult>` | `IObservable<ZeResult>` |
-
-- Custom test activation.
+- Custom test activation
+- Different class life-cycles
 - Test middleware
 
 ## From Zero to ZeHero!!!
