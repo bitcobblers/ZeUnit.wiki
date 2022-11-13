@@ -37,7 +37,7 @@ public class SampleZeUnitClass
 
 Open up the Test Explorer window in Visual studio, and kick off the tests.  It will display a passing and failing result for the two test we created above.
 
-## In Summary
+## Functional Approach to Tests
 
 Developers familiar with existing testing frameworks like XUnit and NUnit will notices some key differences.
  - The familiar `Assert` has been replaced by `Ze.Is`, which is just short hand for writing `new ZeResult()`.  
