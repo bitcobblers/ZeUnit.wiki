@@ -1,5 +1,3 @@
-## From Zero to ZeHero!!!
-
 At the heart of ZeUnit sits a simple principle, functional programing is cleaner.  
 - Tests should be functions.
 - Functions should have all the necessary dependencies.
