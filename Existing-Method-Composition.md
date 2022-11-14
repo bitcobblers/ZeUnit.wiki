@@ -83,9 +83,9 @@ The examples so far still fail to meet the needs of integrations testing at scal
     }
 ```
 
-To avoid indiscriminately grabbing all the files in a directory, the `LoadFiles` method composer is able to process additional information from the `ExtensionFilter` attribute on method parameters.  Adding this atttribute to the code will only pick up on file with names ending in the defined extension.
+To avoid indiscriminately grabbing all the files in a directory, the `LoadFiles` method composer is able to process additional information from the `ExtensionFilter` attribute on method parameters.  Adding this attribute to the code will only pick up on file with names ending in the defined extension.
 
-ZeUnit steps this up one more notch with the introduction of the `LoadFileGroups` method composer that is able to group files together by name and populate multiple method parameters based on matching filters.  Grouping data sets into multiple files like the test data and the expected result files like the example bellow empowers the recruitment of busines SMEs to genenarting better tests data and having stronger confidence in the system.
+ZeUnit steps this up one more notch with the introduction of the `LoadFileGroups` method composer that is able to group files together by name and populate multiple method parameters based on matching filters.  Grouping data sets into multiple files like the test data and the expected result files like the example bellow empowers the recruitment of busines SMEs to generating better tests data and having stronger confidence in the system.
 
 ```csharp
    public class DirectoryFileSetsInejctionTests 
