@@ -66,7 +66,7 @@ public class DeserializeTests
 The examples so far still fail to meet the needs of integrations testing at scale because the files that were being used were always bound to the assembled code.  Only developers could make changes there.  The final file based method composer deals with reading whole directories instead of reading a single file.  The result is that a single `DirectoryLoader` attribute on any test method could result in 0 or more tests.  
 
 ```csharp
-   public class DirectoryInjectionTests
+    public class DirectoryInjectionTests
     {
         [LoadDirectory("FileTests/test/")]
         public ZeResult LoadedFromDirectory(string value)
@@ -74,18 +74,20 @@ The examples so far still fail to meet the needs of integrations testing at scal
             return Ze.Is.NotEmpty(value);
         }
 
-        [LoadDirectory("FileTests/test/", "sample.txt")]
-        public ZeResult LoadedFromDirectoryWithExtension(string value)
+        [LoadDirectory("FileTests/test/")]
+        public ZeResult LoadedFromDirectoryWithExtension(
+            [ExtensionFilter("sample.txt")]string value)
         {
             return Ze.Is.NotEmpty(value);
         }
 
-        [LoadDirectory("FileTests/test/", "test.txt", "result.txt")]
-        public ZeResult LoadedFromDirectoryWithMultipleExtension(string value, string result)
+        [LoadDirectory("FileTests/test/")]
+        public ZeResult LoadedFromDirectoryWithMultipleExtension(
+            [ExtensionFilter("test.txt")]string value, 
+            [ExtensionFilter("result.txt")]string result)
         {
             return Ze.Is.Equal(result, value);
         }
-
     }
 ```
 
