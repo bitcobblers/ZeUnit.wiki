@@ -63,7 +63,7 @@ public class DeserializeTests
 
 ## Taking it Full Scale
 
-The examples so far still fail to meet the needs of integrations testing at scale because the files that were being used were always bound to the assembled code.  Only developers could make changes there.  The final file based method composer deals with reading whole directories instead of reading a single file.  The result is that a single `DirectoryLoader` attribute on any test method could result in 0 or more tests.  
+The examples so far still fail to meet the needs of integrations testing at scale because the files being used are always hard coded with in the assembly.  This means, only developers could make changes there and meaning that SMEs still need developer engagement for creating additional testing.  As mentioned before, a method composer can result in 1 or more tests being run, so the natural progression from a `LoadFile` would the `LoadFiles` which reads over a directory and creates a test for each file found.
 
 ```csharp
     public class DirectoryInjectionTests
@@ -83,6 +83,10 @@ The examples so far still fail to meet the needs of integrations testing at scal
     }
 ```
 
+To avoid indiscriminately grabbing all the files in a directory, the `LoadFiles` method composer is able to process additional information from the `ExtensionFilter` attribute on method parameters.  Adding this atttribute to the code will only pick up on file with names ending in the defined extension.
+
+ZeUnit steps this up one more notch with the introduction of the `LoadFileGroups` method composer that is able to group files together by name and populate multiple method parameters based on matching filters.  Grouping data sets into multiple files like the test data and the expected result files like the example bellow empowers the recruitment of busines SMEs to genenarting better tests data and having stronger confidence in the system.
+
 ```csharp
    public class DirectoryFileSetsInejctionTests 
     { 
@@ -96,7 +100,7 @@ The examples so far still fail to meet the needs of integrations testing at scal
     }
 ```
 
-This is especially useful for larger teams where people more familiar with business scenarios may be recruited to author tests.  Creating an method activator that works in a format the business people are comfortable with will hopefully encourage better test contribution and in term help better address the business needs.  The method composition system is open to be extension by writing additional method composers.  More information about building custom method composers can be found in here: [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition)
+The method composition system is open to be extension by writing additional method composers.  More information about building custom method composers can be found in here: [Custom Method Composition](https://github.com/bitcobblers/ZeUnit/wiki/Custom-Method-Composition)
 
 ***
 Next Section [Existing Class Composition](https://github.com/bitcobblers/ZeUnit/wiki/Existing-Class-Composition)
