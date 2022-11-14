@@ -68,31 +68,30 @@ The examples so far still fail to meet the needs of integrations testing at scal
 ```csharp
     public class DirectoryInjectionTests
     {
-        [LoadDirectory("FileTests/test/")]
-        public ZeResult LoadedFromDirectory(string value)
+        [LoadFiles("FileTests/test/")]
+        public ZeResult LoadedFromDirectory(string fileString)
         {
-            return Ze.Is.NotEmpty(value);
+            return Ze.Is.NotEmpty(fileString);
         }
 
-        [LoadDirectory("FileTests/test/")]
+        [LoadFiles("FileTests/test/")]
         public ZeResult LoadedFromDirectoryWithExtension(
-            [ExtensionFilter(".sample.txt")] string value)
+            [ExtensionFilter(".sample.txt")] string fileString)
         {
-            return Ze.Is.NotEmpty(value);
+            return Ze.Is.NotEmpty(fileString);
         }
     }
 ```
 
 ```csharp
-    public class DirectoryFileSetsInejctionTests 
+   public class DirectoryFileSetsInejctionTests 
     { 
-
-        [LoadDirectory("FileTests/test/")]
+        [LoadFileGroups("FileTests/test/")]
         public ZeResult LoadedFromDirectoryWithMultipleExtension(
-            [ExtensionFilter(".test.txt")]string value, 
+            [ExtensionFilter(".test.txt")]string test, 
             [ExtensionFilter(".result.txt")]string result)
         {
-            return Ze.Is.Equal(result, value);
+            return Ze.Is.Equal(result, test);
         }
     }
 ```
